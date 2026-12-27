@@ -31,6 +31,10 @@ dependencies = [
 [project.optional-dependencies]
 neural = [
     "neuralforecast>=3.0",
+    # neuralforecast 3.4.1 passes a float StepLR step_size (10e7) when
+    # num_lr_decays is 0, its default, and torch 2.16 rejects it. Drop this cap
+    # once a neuralforecast release casts it to int.
+    "torch<2.16",
 ]
 
 [dependency-groups]
